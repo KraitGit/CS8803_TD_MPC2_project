@@ -9,24 +9,26 @@ official `mt30-317M` checkpoint. Nothing is trained.
 
 ## Methods
 
-A switch from task $A$ to task $B$ happens at step $T$, with a transition window of $W$ steps.
+A switch from task $`A`$ to task $`B`$ happens at step $`T`$, with a transition window of $`W`$ steps.
 
 | Method | What changes |
 |---|---|
-| Hard switch (baseline) | The embedding jumps from $e_A$ to $e_B$ at $T$. |
-| Embedding interpolation | $e(t) = (1-\alpha)\,e_A + \alpha\,e_B$, with $\alpha$ rising from 0 to 1 over the $W$ steps before $T$. |
-| Ramp in the planner objective | Embeddings stay pure. During the $W$ steps before $T$ the planner already optimises $B$ and tracks a target that rises gradually. |
+| Hard switch (baseline) | The embedding jumps from $`e_A`$ to $`e_B`$ at $`T`$. |
+| Embedding interpolation | $`e(t) = (1-\alpha)\,e_A + \alpha\,e_B`$, with $`\alpha`$ rising from 0 to 1 over the $`W`$ steps before $`T`$. |
+| Ramp in the planner objective | Embeddings stay pure. During the $`W`$ steps before $`T`$ the planner already optimises $`B`$ and tracks a target that rises gradually. |
 
-The ramp replaces the planner score $J_{e_B}$ by
+The ramp replaces the planner score $`J_{e_B}`$ by
 
-$$J^{\mathrm{ramp}}_t = J_{e_B} - \lambda \sum_{i=0}^{H-1} \gamma^i \bigl(g_i - g^*(t)\bigr)^2, \qquad g^*(t) = \frac{t-(T-W)}{W},$$
+```math
+J^{\mathrm{ramp}}_t = J_{e_B} - \lambda \sum_{i=0}^{H-1} \gamma^i \bigl(g_i - g^{\ast}(t)\bigr)^2, \qquad g^{\ast}(t) = \frac{t-(T-W)}{W},
+```
 
-where the progress variable $g$ is 0 in the steady state of $A$ and 1 in the steady state of $B$:
+where the progress variable $`g`$ is 0 in the steady state of $`A`$ and 1 in the steady state of $`B`$:
 
-- **Speed ramp**: $g$ is the forward speed, read from the imagined latent state by a linear probe.
-- **Predicted-reward ramp**: $g$ is the model's own predicted reward of task $B$. It needs no physical label.
+- **Speed ramp**: $`g`$ is the forward speed, read from the imagined latent state by a linear probe.
+- **Predicted-reward ramp**: $`g`$ is the model's own predicted reward of task $`B`$. It needs no physical label.
 
-An action-rate cost $\lambda_a \sum_i \lVert a_i - a_{i-1} \rVert^2$ can be added to the score.
+An action-rate cost $`\lambda_a \sum_i \lVert a_i - a_{i-1} \rVert^2`$ can be added to the score.
 
 ## Repository Layout
 
