@@ -1,0 +1,6 @@
+# external: official TD-MPC2 code and checkpoint
+/tdmpc2
+/checkpoints/
+
+/outputs/
+__pycache__/
